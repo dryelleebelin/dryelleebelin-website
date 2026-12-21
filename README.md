@@ -11,12 +11,12 @@
 </p>
 
 ## 🚀 Tecnologias
-- React + Vite  
+- React + Vite
 - Tailwind CSS / Lucide React
 - JavaScript / TypeScript
 - Node.js / Express / Axios / Resend
 - Git & GitHub
-- Vercel / Render.com 
+- Vercel / Render.com
 - Figma / Sonner
 
 ## 🛠️ Como rodar o projeto
@@ -29,3 +29,16 @@ git clone https://github.com/dryelleebelin/dryelleebelin-website.git
 cd dryelleebelin-website
 
 # Instale as dependências
+npm install
+
+# Inicie o servidor local
+npm run dev
+```
+
+## 💡 Sobre o projeto
+
+O portfólio foi projetado para ser moderno, responsivo e minimalista, destacando minha trajetória profissional e projetos desenvolvidos. O foco está em uma boa experiência do usuário, transições suaves e código limpo.
+
+- Monitoramento de acessos e métricas de performance com Vercel Analytics.
+
+🌐 O site está publicado online com **deploy automático configurado via Vercel**: [Acesse aqui](https://dryelleebelin.vercel.app)
