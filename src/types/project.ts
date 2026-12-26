@@ -1,17 +1,17 @@
 import type { Localized } from "../i18n/types";
+import type { SceneId } from "../stage/scenes";
 
 export type Project = {
-  id: string;
-  title: string;
-  description: Localized<string>;
-  year: number;
-  thumbnail: string;
-  techs: string[];
-  liveUrl?: string;
-  repoUrl?: string;
-  highlights?: Localized<string[]>;
-  caseStudySlug?: string;
-  type?: "personal" | "professional" | "academic";
-  status?: "completed" | "in-development";
-  featured?: boolean;
+  title: Localized;
+  description: Localized;
+  techs: Localized;
+  liveUrl: string;
+  repoUrl: string;
+};
+
+export type Product = {
+  name: string;
+  detail: Localized;
+  url: string;
+  scene: SceneId;
 };

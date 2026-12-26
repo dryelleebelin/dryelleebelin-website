@@ -1,18 +1,14 @@
 import type { Localized } from "../i18n/types";
-
-export type ExperienceLink = {
-  label: Localized<string>;
-  url: string;
-  restricted?: boolean;
-};
+import type { SceneId } from "../stage/scenes";
 
 export type Experience = {
-  year: Localized<string>;
+  id: Extract<SceneId, "greens" | "postall" | "inbook" | "var">;
   company: string;
-  role: Localized<string>;
-  description: Localized<string>;
-  highlights?: Localized<string[]>;
-  techs: string[];
-  link: string;
-  extraLinks?: ExperienceLink[];
+  product?: Localized;
+  role: Localized;
+  period: Localized;
+  summary: Localized;
+  highlights: { title: Localized; text: Localized }[];
+  techs: Localized;
+  links: { label: Localized; url: string }[];
 };
