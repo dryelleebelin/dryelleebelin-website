@@ -1,209 +1,96 @@
-import { useId, useState } from "react";
-import { toast } from "sonner";
-import { Loader2, Send } from "lucide-react";
-import { api } from "../utils/api";
-import SectionHeading from "../components/SectionHeading";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useRef, useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
+import LinkList from "../components/LinkList";
+import { socials } from "../data/socials";
+import { useLanguage } from "../i18n/useLanguage";
 import { t } from "../i18n/translations";
+import { api } from "../utils/api";
 
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 2500;
+const EMPTY = { name: "", subject: "", message: "", email: "" };
 
-function isValidEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+type Field = keyof typeof EMPTY;
+type Status = keyof typeof t.contact.status;
+
+const FIELDS = Object.keys(EMPTY) as Field[];
+const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+/** Tenta de novo quando o servidor não responde, porque ele pode estar acordando. */
+async function send(values: typeof EMPTY, retriesLeft = MAX_RETRIES): Promise<Status> {
+  try {
+    await api.post("/contact", values);
+    return "success";
+  } catch (err) {
+    if ((err as { response?: unknown }).response) return "errorRequest";
+    if (retriesLeft === 0) return "errorNetwork";
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    return send(values, retriesLeft - 1);
+  }
 }
 
 export default function Contact() {
   const { t: tr } = useLanguage();
-  const nameId = useId();
-  const emailId = useId();
-  const subjectId = useId();
-  const messageId = useId();
+  const form = useRef<HTMLFormElement>(null);
+  const [values, setValues] = useState(EMPTY);
+  const [status, setStatus] = useState<Status | null>(null);
+  const [invalid, setInvalid] = useState<Field[]>([]);
+  const [sending, setSending] = useState(false);
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function submitPayload(retriesLeft: number): Promise<void> {
-    try {
-      const response = await api.post("/contact", {
-        name,
-        email,
-        subject,
-        message,
-      });
-
-      if (response.status === 200 || response.data?.success === true) {
-        toast.success(tr(t.contact.toasts.success));
-        setName("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
-      } else {
-        toast.error(tr(t.contact.toasts.errorGeneric));
-      }
-    } catch (err) {
-      const anyErr = err as {
-        response?: unknown;
-        request?: unknown;
-      };
-
-      if (anyErr.response) {
-        toast.error(tr(t.contact.toasts.errorRequest));
-        return;
-      }
-
-      if (anyErr.request && retriesLeft > 0) {
-        await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
-        return submitPayload(retriesLeft - 1);
-      }
-
-      toast.error(tr(t.contact.toasts.errorNetwork));
-    }
+  function reject(fields: Field[], reason: Status) {
+    setInvalid(fields);
+    setStatus(reason);
+    (form.current?.elements.namedItem(fields[0]) as HTMLElement | null)?.focus();
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (sending) return;
 
-    if (!name || !email || !subject || !message) {
-      toast.warning(tr(t.contact.validation.allFields));
-      return;
-    }
+    const missing = FIELDS.filter((field) => !values[field].trim());
+    if (missing.length > 0) return reject(missing, "allFields");
+    if (!isValidEmail(values.email.trim())) return reject(["email"], "invalidEmail");
 
-    if (!isValidEmail(email)) {
-      toast.warning(tr(t.contact.validation.invalidEmail));
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await submitPayload(MAX_RETRIES);
-    } finally {
-      setLoading(false);
-    }
+    setInvalid([]);
+    setStatus(null);
+    setSending(true);
+    const result = await send({ ...values, email: values.email.trim() });
+    setSending(false);
+    setStatus(result);
+    if (result === "success") setValues(EMPTY);
   }
+
+  const field = (name: Field) => ({
+    name,
+    value: values[name],
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setValues((current) => ({ ...current, [name]: e.target.value }));
+      setInvalid((current) => current.filter((item) => item !== name));
+    },
+    placeholder: tr(t.contact.placeholders[name]),
+    "aria-label": tr(t.contact.fields[name]),
+    "aria-invalid": invalid.includes(name),
+    required: true,
+  });
+  const sentence = tr(t.contact.sentence);
 
   return (
-    <div className="py-16 md:py-24 px-6 md:px-10 lg:px-12 flex flex-col gap-6">
-      <SectionHeading
-        eyebrow="07"
-        title={tr(t.headings.contact)}
-        id="contact-heading"
-      />
-
-      <p className="text-sm md:text-base leading-relaxed max-w-2xl">
-        {tr(t.contact.intro)}{" "}
-        <a
-          href="https://www.linkedin.com/in/dryelleebelin"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-gray-200 hover:text-violet-400 transition-colors underline underline-offset-4 decoration-violet-400/40"
-        >
-          LinkedIn
-        </a>
-        .
-      </p>
-
-      <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
-        <div className="flex flex-col md:flex-row w-full gap-5 md:gap-4">
-          <div className="w-full md:w-1/2 flex flex-col gap-2">
-            <label htmlFor={nameId} className="text-sm font-medium text-gray-300">
-              {tr(t.contact.fields.name)}
-            </label>
-            <input
-              id={nameId}
-              name="name"
-              type="text"
-              autoComplete="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full bg-white/5 rounded-md border border-white/10 p-2.5 text-gray-100 text-sm placeholder:text-gray-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400/40 transition-all"
-              placeholder={tr(t.contact.placeholders.name)}
-              maxLength={50}
-              required
-            />
-          </div>
-
-          <div className="w-full md:w-1/2 flex flex-col gap-2">
-            <label
-              htmlFor={emailId}
-              className="text-sm font-medium text-gray-300"
-            >
-              {tr(t.contact.fields.email)}
-            </label>
-            <input
-              id={emailId}
-              name="email"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white/5 rounded-md border border-white/10 p-2.5 text-gray-100 text-sm placeholder:text-gray-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400/40 transition-all"
-              placeholder={tr(t.contact.placeholders.email)}
-              required
-            />
-          </div>
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">{tr(t.headings.contact)}</h2>
+      <p className="contact-intro">{tr(t.contact.intro)}</p>
+      <form ref={form} onSubmit={handleSubmit} noValidate>
+        {sentence.name} <input {...field("name")} type="text" autoComplete="name" maxLength={50} />{" "}
+        {sentence.subject} <input {...field("subject")} type="text" autoComplete="off" maxLength={80} />.{" "}
+        {sentence.message} <textarea {...field("message")} rows={1} /> {sentence.email}{" "}
+        <input {...field("email")} type="email" autoComplete="email" />.
+        <div className="contact-actions">
+          <button type="submit" disabled={sending}>
+            {tr(sending ? t.contact.sending : t.contact.submit)}
+          </button>
+          <LinkList links={socials} />
+          <p role="status">{status && tr(t.contact.status[status])}</p>
         </div>
-
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor={subjectId}
-            className="text-sm font-medium text-gray-300"
-          >
-            {tr(t.contact.fields.subject)}
-          </label>
-          <input
-            id={subjectId}
-            name="subject"
-            type="text"
-            value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-            className="w-full bg-white/5 rounded-md border border-white/10 p-2.5 text-gray-100 text-sm placeholder:text-gray-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400/40 transition-all"
-            placeholder={tr(t.contact.placeholders.subject)}
-            maxLength={80}
-            required
-          />
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor={messageId}
-            className="text-sm font-medium text-gray-300"
-          >
-            {tr(t.contact.fields.message)}
-          </label>
-          <textarea
-            id={messageId}
-            name="message"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="w-full min-h-40 md:min-h-36 bg-white/5 rounded-md border border-white/10 p-2.5 text-gray-100 text-sm placeholder:text-gray-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400/40 transition-all resize-y"
-            placeholder={tr(t.contact.placeholders.message)}
-            required
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex items-center justify-center gap-2 bg-indigo-800 rounded-md h-10 px-5 min-w-44 text-sm font-semibold text-white hover:bg-indigo-700 transition-all shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:cursor-not-allowed disabled:opacity-70"
-        >
-          {loading ? (
-            <>
-              <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-              {tr(t.contact.sending)}
-            </>
-          ) : (
-            <>
-              <Send size={16} aria-hidden="true" />
-              {tr(t.contact.submit)}
-            </>
-          )}
-        </button>
       </form>
-    </div>
+    </section>
   );
 }

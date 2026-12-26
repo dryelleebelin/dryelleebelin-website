@@ -1,33 +1,58 @@
-import type { Project } from "../types/project";
-import thumbnailNft from "../assets/thumbnails/thumbnail-nft-landing-page.png";
+import type { Product, Project } from "../types/project";
 
-export const projects: Project[] = [
+export const project: Project = {
+  title: {
+    pt: "Landing Page NFT",
+    en: "NFT Landing Page",
+  },
+  description: {
+    pt: "Projeto pessoal de 2025: uma landing page responsiva para a apresentação de um projeto NFT, com foco em performance, animações fluidas e uma estrutura de componentes fácil de ampliar.",
+    en: "A personal project from 2025: a responsive landing page presenting an NFT project, focused on performance, fluid animations and a component structure that is easy to extend.",
+  },
+  techs: {
+    pt: "Next.js, React, TypeScript, Tailwind CSS e Motion",
+    en: "Next.js, React, TypeScript, Tailwind CSS and Motion",
+  },
+  liveUrl: "https://nft-landing-ui.vercel.app/",
+  repoUrl: "https://github.com/dryelleebelin/nft-landing-page",
+};
+
+/** Produtos das empresas em que ela atuou. `scene` é a tela que aparece ao passar o mouse. */
+export const products: Product[] = [
   {
-    id: "nft-landing-page",
-    title: "Landing Page NFT",
-    description: {
-      pt: "Landing page moderna e responsiva para apresentação de um projeto NFT, construída com Next.js e Tailwind. Foco em performance, animações fluidas e boas práticas de front-end.",
-      en: "Modern and responsive landing page for an NFT project, built with Next.js and Tailwind. Focused on performance, smooth animations and front-end best practices.",
+    name: "Greens Corp",
+    detail: {
+      pt: "Web, Greens Pharmaceutical Corp",
+      en: "Web, Greens Pharmaceutical Corp",
     },
-    year: 2025,
-    thumbnail: thumbnailNft,
-    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    highlights: {
-      pt: [
-        "Layout totalmente responsivo",
-        "Animações suaves com Motion",
-        "Estrutura escalável em componentes",
-      ],
-      en: [
-        "Fully responsive layout",
-        "Smooth animations with Motion",
-        "Scalable component structure",
-      ],
+    url: "https://www.greens-corp.com/",
+    scene: "greens",
+  },
+  {
+    name: "Be4Hope",
+    detail: {
+      pt: "Web, Greens Pharmaceutical Corp",
+      en: "Web, Greens Pharmaceutical Corp",
     },
-    liveUrl: "https://nft-landing-ui.vercel.app/",
-    repoUrl: "https://github.com/dryelleebelin/nft-landing-page",
-    type: "personal",
-    status: "completed",
-    featured: true,
+    url: "https://be4hope.org/",
+    scene: "site",
+  },
+  {
+    name: "PostallLOG",
+    detail: {
+      pt: "Aplicativo mobile, NDEVS Solutions",
+      en: "Mobile app, NDEVS Solutions",
+    },
+    url: "https://postall-log.com.br/",
+    scene: "postall",
+  },
+  {
+    name: "In.book",
+    detail: {
+      pt: "Plataforma web, NDEVS para Incube Metrics",
+      en: "Web platform, NDEVS for Incube Metrics",
+    },
+    url: "https://inbook.incubemetrics.com/",
+    scene: "inbook",
   },
 ];

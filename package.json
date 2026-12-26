@@ -12,10 +12,9 @@
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
     "axios": "^1.13.2",
-    "lucide-react": "^0.553.0",
+    "lenis": "^1.3.32",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sonner": "^2.0.7"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
