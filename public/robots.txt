@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dryelleebelin.vercel.app/sitemap.xml
+Sitemap: https://dryelleebelin.com/sitemap.xml

@@ -6,7 +6,7 @@ export function contactEmailTemplate(data: ContactData) {
       <div style="height:6px; background:#7c3aed; border-radius:10px 10px 0 0;"></div>
       
       <div style="text-align:center;">
-        <img src="http://dryelleebelin.vercel.app/favicon.png" alt="Logo" width="12%" style="border-radius:5%; margin-top:24px;"/>
+        <img src="https://dryelleebelin.com/favicon.png" alt="Logo" width="12%" style="border-radius:5%; margin-top:24px;"/>
       </div>
 
       <div style="padding:24px;">
