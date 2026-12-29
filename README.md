@@ -1,8 +1,8 @@
-<a href="https://dryelleebelin.vercel.app"><img src=".github/readme/capa.webp" width="100%" alt="Dryelle Ebelin, Desenvolvedora de Software Pleno. Front-end, back-end e mobile."></a>
+<a href="https://dryelleebelin.com"><img src=".github/readme/capa.webp" width="100%" alt="Dryelle Ebelin, Desenvolvedora de Software Pleno. Front-end, back-end e mobile."></a>
 
 <p align="center">Meu portfólio, em português e inglês. Reúne minha trajetória, meus projetos e as tecnologias com que trabalho, em um site que se transforma conforme a rolagem.</p>
 
-<p align="center"><a href="https://dryelleebelin.vercel.app"><img src=".github/readme/botao-site.webp" height="40" alt="Ver o site"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/dryelleebelin"><img src=".github/readme/botao-linkedin.webp" height="40" alt="LinkedIn"></a></p>
+<p align="center"><a href="https://dryelleebelin.com"><img src=".github/readme/botao-site.webp" height="40" alt="Ver o site"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/dryelleebelin"><img src=".github/readme/botao-linkedin.webp" height="40" alt="LinkedIn"></a></p>
 
 ## O site
 
