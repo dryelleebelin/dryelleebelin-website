@@ -1,6 +1,8 @@
+import nftImage from "../assets/thumbnails/nft-landing-page.jpg";
+import trocacaoImage from "../assets/thumbnails/trocacao.jpg";
 import type { Lang, Localized } from "../i18n/types";
 
-export type SceneId = "site" | "greens" | "postall" | "inbook" | "var" | "nft";
+export type SceneId = "site" | "greens" | "postall" | "inbook" | "var" | "trocacao" | "nft";
 
 /** m fumê, d escuro, g médio, f laranja, p claro, c destaque */
 type Color = "m" | "d" | "g" | "f" | "p" | "c";
@@ -58,8 +60,16 @@ const WEB = 1.5;
 const PHONE = 0.5;
 const TABLET = 1.28;
 
+/** Janela de navegador com a imagem real do projeto. */
+const browserPieces: Piece[] = [
+  [0, 0, 100, 10, 18, "d", 1],
+  [4, 3.4, 1.9, 3, 9, "c", 1],
+  [7, 3.4, 1.9, 3, 9, "g", 1],
+  [0, 10, 100, 90, 2, "m", 2, "image"],
+];
+
 /** Telas ilustradas: as mesmas peças mudam de lugar e viram site, painel, app, plataforma e aula. */
-export const scenes: Record<SceneId, { ratio: number; pieces: Piece[] }> = {
+export const scenes: Record<SceneId, { ratio: number; pieces: Piece[]; image?: string }> = {
   site: {
     ratio: WEB,
     pieces: [
@@ -155,13 +165,6 @@ export const scenes: Record<SceneId, { ratio: number; pieces: Piece[] }> = {
       [69, 91, 18, 3, 6, "g", 2],
     ],
   },
-  nft: {
-    ratio: WEB,
-    pieces: [
-      [0, 0, 100, 10, 18, "d", 1],
-      [4, 3.4, 1.9, 3, 9, "c", 1],
-      [7, 3.4, 1.9, 3, 9, "g", 1],
-      [0, 10, 100, 90, 2, "m", 2, "image"],
-    ],
-  },
+  trocacao: { ratio: WEB, pieces: browserPieces, image: trocacaoImage },
+  nft: { ratio: WEB, pieces: browserPieces, image: nftImage },
 };
