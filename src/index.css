@@ -355,7 +355,8 @@ main {
 }
 .block,
 #techs,
-#experiences {
+#experiences,
+#projects {
   width: var(--column);
 }
 .block {
@@ -369,8 +370,16 @@ main {
   margin-left: auto;
   padding: 17vh 0 14vh;
 }
-#experiences {
+#experiences,
+#projects {
   padding-top: 17vh;
+}
+#projects {
+  padding-bottom: 12vh;
+}
+#projects article:last-of-type {
+  min-height: 0;
+  padding-bottom: 0;
 }
 .skill {
   display: grid;
@@ -794,7 +803,8 @@ article header,
   }
   .block,
   #techs,
-  #experiences {
+  #experiences,
+  #projects {
     min-height: 0;
     margin: 0;
     padding: 34px 0;

@@ -1,4 +1,3 @@
-import projectImage from "../assets/thumbnails/nft-landing-page.jpg";
 import type { Lang } from "../i18n/types";
 import { COLORS, PIECE_COUNT, sceneText, scenes, type SceneId } from "./scenes";
 
@@ -69,12 +68,12 @@ export function createRig(root: HTMLElement, planeCount: number) {
         el.dataset.color = color;
         const content = el.firstElementChild as HTMLElement;
         content.replaceChildren();
-        if (text === "image") {
+        if (text === "image" && scene.image) {
           const img = new Image();
-          img.src = projectImage;
+          img.src = scene.image;
           img.alt = "";
           content.append(img);
-        } else if (text) {
+        } else if (text && text !== "image") {
           content.textContent = sceneText(text, lang);
         }
       });
