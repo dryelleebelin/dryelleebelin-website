@@ -40,6 +40,44 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/dryelleebelin/anoitece",
   },
   {
+    scene: "entrelinhas",
+    title: { pt: "Entrelinhas", en: "Entrelinhas" },
+    kind: { pt: "Projeto pessoal, 2026", en: "Personal project, 2026" },
+    description: {
+      pt: "Um simulador de contrato de aluguel. Você cola o contrato e pergunta quanto custa sair antes, atrasar o pagamento ou ter um reajuste. O site responde com o valor e acende, no próprio texto, as cláusulas que geraram a conta.",
+      en: "A rental contract simulator. You paste the contract and ask how much it costs to leave early, pay late or face a rent adjustment. The site answers with the amount and lights up, in the text itself, the clauses behind the calculation. It works with Brazilian contracts, in Portuguese.",
+    },
+    highlights: [
+      {
+        title: { pt: "Conta que dá para conferir", en: "Calculations you can check" },
+        text: {
+          pt: "Uma regra só entra na conta se o trecho existir no contrato. Quando falta uma informação, o site pede para a pessoa preencher em vez de supor um valor.",
+          en: "A rule only enters the calculation if its passage exists in the contract. When something is missing, the site asks the person to fill it in instead of assuming a value.",
+        },
+      },
+      {
+        title: { pt: "O contrato e a lei", en: "The contract and the law" },
+        text: {
+          pt: "Compara a multa cobrada no contrato com a proporcional prevista na Lei do Inquilinato e usa os índices de reajuste publicados pelo Banco Central.",
+          en: "Compares the penalty in the contract with the proportional one set by Brazilian tenancy law, and uses the adjustment indexes published by the Central Bank of Brazil.",
+        },
+      },
+      {
+        title: { pt: "Privacidade desde o início", en: "Privacy from the start" },
+        text: {
+          pt: "O texto colado é lido no próprio navegador. Ele só é guardado se a pessoa criar um link privado, que vale por 30 dias e pode ser apagado a qualquer momento.",
+          en: "Pasted text is read in the browser itself. It is only stored if the person creates a private link, which lasts 30 days and can be deleted at any time.",
+        },
+      },
+    ],
+    techs: {
+      pt: "Next.js, React, TypeScript, PostgreSQL, Drizzle, Zod, Vitest e Playwright",
+      en: "Next.js, React, TypeScript, PostgreSQL, Drizzle, Zod, Vitest and Playwright",
+    },
+    liveUrl: "https://entrelinhas-umber.vercel.app/",
+    repoUrl: "https://github.com/dryelleebelin/entrelinhas",
+  },
+  {
     scene: "trocacao",
     title: { pt: "Trocação", en: "Trocação" },
     kind: { pt: "Projeto pessoal, 2026", en: "Personal project, 2026" },
