@@ -22,7 +22,8 @@ async function send(values: typeof EMPTY, retriesLeft = MAX_RETRIES): Promise<St
     await api.post("/contact", values);
     return "success";
   } catch (err) {
-    if ((err as { response?: unknown }).response) return "errorRequest";
+    const response = (err as { response?: { status: number } }).response;
+    if (response) return response.status === 429 ? "errorLimit" : "errorRequest";
     if (retriesLeft === 0) return "errorNetwork";
     await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
     return send(values, retriesLeft - 1);
@@ -81,7 +82,7 @@ export default function Contact() {
       <form ref={form} onSubmit={handleSubmit} noValidate>
         {sentence.name} <input {...field("name")} type="text" autoComplete="name" maxLength={50} />{" "}
         {sentence.subject} <input {...field("subject")} type="text" autoComplete="off" maxLength={80} />.{" "}
-        {sentence.message} <textarea {...field("message")} rows={1} /> {sentence.email}{" "}
+        {sentence.message} <textarea {...field("message")} rows={1} maxLength={5000} /> {sentence.email}{" "}
         <input {...field("email")} type="email" autoComplete="email" />.
         <div className="contact-actions">
           <button type="submit" disabled={sending}>
