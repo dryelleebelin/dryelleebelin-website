@@ -1,10 +1,11 @@
 import anoiteceImage from "../assets/thumbnails/anoitece.jpg";
 import entrelinhasImage from "../assets/thumbnails/entrelinhas.jpg";
 import nftImage from "../assets/thumbnails/nft-landing-page.jpg";
+import terciaImage from "../assets/thumbnails/tercia.jpg";
 import trocacaoImage from "../assets/thumbnails/trocacao.jpg";
 import type { Lang, Localized } from "../i18n/types";
 
-export type SceneId = "site" | "greens" | "postall" | "inbook" | "var" | "anoitece" | "entrelinhas" | "trocacao" | "nft";
+export type SceneId = "site" | "greens" | "postall" | "inbook" | "var" | "anoitece" | "entrelinhas" | "tercia" | "trocacao" | "nft";
 
 /** m fumê, d escuro, g médio, f laranja, p claro, c destaque */
 type Color = "m" | "d" | "g" | "f" | "p" | "c";
@@ -169,6 +170,7 @@ export const scenes: Record<SceneId, { ratio: number; pieces: Piece[]; image?: s
   },
   anoitece: { ratio: WEB, pieces: browserPieces, image: anoiteceImage },
   entrelinhas: { ratio: WEB, pieces: browserPieces, image: entrelinhasImage },
+  tercia: { ratio: WEB, pieces: browserPieces, image: terciaImage },
   trocacao: { ratio: WEB, pieces: browserPieces, image: trocacaoImage },
   nft: { ratio: WEB, pieces: browserPieces, image: nftImage },
 };
