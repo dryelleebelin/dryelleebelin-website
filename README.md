@@ -62,6 +62,6 @@ Crie o arquivo `server/.env`:
 |---|---|
 | `RESEND_API_KEY` | Chave da sua conta no Resend |
 | `CONTACT_TO_EMAIL` | E-mail que recebe as mensagens |
-| `CONTACT_FROM_EMAIL` | Remetente (opcional) |
+| `CONTACT_FROM_EMAIL` | Endereço de um domínio verificado no Resend (opcional; sem ele, quem escreve não recebe confirmação) |
 
 A API abre em `http://localhost:3333`. Para o site usá-la, troque a `baseURL` em `src/utils/api.ts`.
