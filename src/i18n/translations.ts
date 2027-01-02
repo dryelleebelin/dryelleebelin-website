@@ -204,6 +204,10 @@ export const t = {
         pt: "Erro na solicitação. Tente novamente.",
         en: "Request error. Please try again.",
       },
+      errorLimit: {
+        pt: "Você já enviou várias mensagens. Tente de novo em alguns minutos.",
+        en: "You have already sent several messages. Please try again in a few minutes.",
+      },
       errorNetwork: {
         pt: "Não foi possível se conectar ao servidor. Tente novamente em instantes.",
         en: "Could not connect to the server. Please try again shortly.",

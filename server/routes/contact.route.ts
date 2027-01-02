@@ -1,8 +1,9 @@
 import "dotenv/config";
 import { Router } from "express";
 import { Resend } from "resend";
-import { contactEmailTemplate } from "../templates/contactEmail";
-import type { ContactData } from "../types/contact.ts";
+import { contactEmailHtml, contactEmailText } from "../templates/contactEmail";
+import { parseContact } from "../utils/parseContact";
+import { isOverLimit } from "../utils/rateLimit";
 
 const router = Router();
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -10,7 +11,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const CONTACT_TO = process.env.CONTACT_TO_EMAIL;
 const CONTACT_FROM =
   process.env.CONTACT_FROM_EMAIL ??
-  "Portfolio Dryelle Ebelin <no-reply@resend.dev>";
+  "Portfólio Dryelle Ebelin <no-reply@resend.dev>";
 
 router.post("/", async (req, res) => {
   if (!CONTACT_TO) {
@@ -21,23 +22,31 @@ router.post("/", async (req, res) => {
     });
   }
 
-  const { name, email, subject, message }: ContactData = req.body;
+  const contact = parseContact(req.body);
+  if (typeof contact === "string") {
+    return res.status(400).json({ success: false, message: contact });
+  }
 
-  if (!name || !email || !subject || !message) {
-    return res.status(400).json({
+  if (isOverLimit(req)) {
+    return res.status(429).json({
       success: false,
-      message: "Preencha todos os campos.",
+      message: "Muitos envios seguidos. Tente de novo em alguns minutos.",
     });
   }
 
+  const sentAt = new Date();
+
   try {
-    await resend.emails.send({
+    // A Resend devolve a recusa em `error`, sem lançar exceção.
+    const { error } = await resend.emails.send({
       from: CONTACT_FROM,
       to: CONTACT_TO,
-      replyTo: email,
-      subject,
-      html: contactEmailTemplate({ name, email, subject, message }),
+      replyTo: contact.email,
+      subject: `${contact.name}: ${contact.subject}`,
+      html: contactEmailHtml(contact, sentAt),
+      text: contactEmailText(contact, sentAt),
     });
+    if (error) throw new Error(`${error.name}: ${error.message}`);
 
     return res.status(200).json({
       success: true,
@@ -45,7 +54,7 @@ router.post("/", async (req, res) => {
     });
   } catch (err) {
     console.error("Erro ao enviar e-mail:", err);
-    return res.status(500).json({
+    return res.status(502).json({
       success: false,
       message: "Erro ao enviar e-mail.",
     });
