@@ -1,17 +1,12 @@
 import "dotenv/config";
 import { Router } from "express";
-import { Resend } from "resend";
-import { contactEmailHtml, contactEmailText } from "../templates/contactEmail";
 import { parseContact } from "../utils/parseContact";
 import { isOverLimit } from "../utils/rateLimit";
+import { sendConfirmation, sendContact } from "../utils/sendEmails";
 
 const router = Router();
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const CONTACT_TO = process.env.CONTACT_TO_EMAIL;
-const CONTACT_FROM =
-  process.env.CONTACT_FROM_EMAIL ??
-  "Portfólio Dryelle Ebelin <no-reply@resend.dev>";
 
 router.post("/", async (req, res) => {
   if (!CONTACT_TO) {
@@ -34,24 +29,8 @@ router.post("/", async (req, res) => {
     });
   }
 
-  const sentAt = new Date();
-
   try {
-    // A Resend devolve a recusa em `error`, sem lançar exceção.
-    const { error } = await resend.emails.send({
-      from: CONTACT_FROM,
-      to: CONTACT_TO,
-      replyTo: contact.email,
-      subject: `${contact.name}: ${contact.subject}`,
-      html: contactEmailHtml(contact, sentAt),
-      text: contactEmailText(contact, sentAt),
-    });
-    if (error) throw new Error(`${error.name}: ${error.message}`);
-
-    return res.status(200).json({
-      success: true,
-      message: "Email enviado com sucesso!",
-    });
+    await sendContact(contact, CONTACT_TO);
   } catch (err) {
     console.error("Erro ao enviar e-mail:", err);
     return res.status(502).json({
@@ -59,6 +38,14 @@ router.post("/", async (req, res) => {
       message: "Erro ao enviar e-mail.",
     });
   }
+
+  res.status(200).json({
+    success: true,
+    message: "Email enviado com sucesso!",
+  });
+
+  // Depois da resposta, para o visitante não esperar por um aviso que não muda o resultado.
+  await sendConfirmation(contact, CONTACT_TO);
 });
 
 export default router;

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import LinkList from "../components/LinkList";
 import { socials } from "../data/socials";
+import type { Lang } from "../i18n/types";
 import { useLanguage } from "../i18n/useLanguage";
 import { t } from "../i18n/translations";
 import { api } from "../utils/api";
@@ -17,7 +18,7 @@ const FIELDS = Object.keys(EMPTY) as Field[];
 const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 /** Tenta de novo quando o servidor não responde, porque ele pode estar acordando. */
-async function send(values: typeof EMPTY, retriesLeft = MAX_RETRIES): Promise<Status> {
+async function send(values: typeof EMPTY & { language: Lang }, retriesLeft = MAX_RETRIES): Promise<Status> {
   try {
     await api.post("/contact", values);
     return "success";
@@ -31,7 +32,7 @@ async function send(values: typeof EMPTY, retriesLeft = MAX_RETRIES): Promise<St
 }
 
 export default function Contact() {
-  const { t: tr } = useLanguage();
+  const { lang, t: tr } = useLanguage();
   const form = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState(EMPTY);
   const [status, setStatus] = useState<Status | null>(null);
@@ -55,7 +56,7 @@ export default function Contact() {
     setInvalid([]);
     setStatus(null);
     setSending(true);
-    const result = await send({ ...values, email: values.email.trim() });
+    const result = await send({ ...values, email: values.email.trim(), language: lang });
     setSending(false);
     setStatus(result);
     if (result === "success") setValues(EMPTY);
