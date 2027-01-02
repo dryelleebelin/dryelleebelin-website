@@ -78,6 +78,44 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/dryelleebelin/entrelinhas",
   },
   {
+    scene: "tercia",
+    title: { pt: "Tércia", en: "Tércia" },
+    kind: { pt: "Projeto pessoal, 2027", en: "Personal project, 2027" },
+    description: {
+      pt: "A página de lançamento de um relógio mecânico em que o fundo tem a cor do mostrador. A rolagem abre a caixa, separa as peças em camadas e fecha tudo de novo. No fim, a pessoa escolhe a cor e reserva um número de uma série limitada. A marca é fictícia, e a reserva é uma demonstração, sem venda nem dados pessoais.",
+      en: "The launch page of a mechanical watch whose background matches the color of the dial. Scrolling opens the case, separates the parts into layers and closes everything again. At the end, the person picks a color and reserves a number from a limited series. The brand is fictional and the reservation is a demo, with no sale or personal data. Its interface is in Portuguese.",
+    },
+    highlights: [
+      {
+        title: { pt: "Mecanismo calculado", en: "A calculated mechanism" },
+        text: {
+          pt: "Cada roda tem número de dentes, encaixa na seguinte e move os ponteiros, então a hora na tela sai dessa conta. A cena em 3D e o desenho técnico usam os mesmos dados.",
+          en: "Each wheel has a number of teeth, meshes with the next one and moves the hands, so the time on screen comes from that calculation. The 3D scene and the technical drawing share the same data.",
+        },
+      },
+      {
+        title: { pt: "Reserva sem conflito", en: "Conflict-free reservations" },
+        text: {
+          pt: "O banco de dados garante que duas pessoas nunca fiquem com o mesmo número. Nos testes, de 50 pedidos feitos ao mesmo tempo, só um consegue a reserva.",
+          en: "The database guarantees that two people never get the same number. In the tests, out of 50 requests made at the same time, only one gets the reservation.",
+        },
+      },
+      {
+        title: { pt: "Completo também sem 3D", en: "Complete without 3D too" },
+        text: {
+          pt: "A página abre com uma imagem da própria cena, e o 3D entra depois. Em aparelhos sem suporte ou lentos, as imagens contam a mesma história, e a reserva continua funcionando.",
+          en: "The page opens with an image of the scene itself, and the 3D comes in afterwards. On slow or unsupported devices, images tell the same story and reservations still work.",
+        },
+      },
+    ],
+    techs: {
+      pt: "Astro, React, TypeScript, Three.js, PostgreSQL, Drizzle, Zod, Vitest e Playwright",
+      en: "Astro, React, TypeScript, Three.js, PostgreSQL, Drizzle, Zod, Vitest and Playwright",
+    },
+    liveUrl: "https://tercia-three.vercel.app/",
+    repoUrl: "https://github.com/dryelleebelin/tercia",
+  },
+  {
     scene: "trocacao",
     title: { pt: "Trocação", en: "Trocação" },
     kind: { pt: "Projeto pessoal, 2026", en: "Personal project, 2026" },
